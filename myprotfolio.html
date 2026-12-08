@@ -1,0 +1,914 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Neha Namitha | Portfolio</title>
+<meta name="description" content="Portfolio of Neha Namitha, Computer Science student at KL University.">
+
+<style>
+:root {
+    --bg: #100d19;
+    --panel: #191425;
+    --accent: #c4a1ff;
+    --accent-dark: #9363d4;
+    --text: #f5f1fc;
+    --muted: #bcb5ca;
+    --line: #352b48;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.7;
+}
+
+a {
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 0 25px;
+}
+
+/* NAVIGATION */
+
+header {
+    background: rgba(16, 13, 25, 0.95);
+    border-bottom: 1px solid var(--line);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+}
+
+.navbar {
+    max-width: 1100px;
+    margin: auto;
+    padding: 18px 25px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 23px;
+    list-style: none;
+}
+
+.nav-links a {
+    color: var(--muted);
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* HERO SECTION */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    padding: 75px 0;
+}
+
+.hero-content {
+    max-width: 800px;
+    animation: fadeUp 0.8s ease;
+}
+
+.eyebrow {
+    color: var(--accent);
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 6vw, 68px);
+    line-height: 1.15;
+    letter-spacing: -2px;
+    margin: 18px 0;
+}
+
+.hero h1 span,
+.section-title span {
+    color: var(--accent);
+}
+
+.hero h2 {
+    font-size: 24px;
+    color: #d5c1f6;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    color: var(--muted);
+    max-width: 680px;
+    margin-bottom: 25px;
+}
+
+.button {
+    display: inline-block;
+    background: var(--accent);
+    color: #170e25;
+    padding: 11px 21px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.3s;
+    margin: 5px 5px 5px 0;
+}
+
+.button:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.button-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+.socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.socials a {
+    color: var(--accent);
+    border: 1px solid #70539c;
+    border-radius: 7px;
+    padding: 7px 15px;
+    transition: 0.3s;
+}
+
+.socials a:hover {
+    background: var(--panel);
+    transform: translateY(-2px);
+}
+
+/* COMMON SECTIONS */
+
+section:not(.hero) {
+    padding-top: 65px;
+    padding-bottom: 65px;
+    border-bottom: 1px solid var(--line);
+    scroll-margin-top: 75px;
+}
+
+.section-title {
+    font-size: 34px;
+    margin: 12px 0 25px;
+}
+
+.section-text {
+    color: var(--muted);
+    max-width: 900px;
+}
+
+/* EDUCATION */
+
+.card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 25px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent-dark);
+}
+
+.card h3 {
+    margin-bottom: 10px;
+}
+
+.card p {
+    color: var(--muted);
+}
+
+.facts {
+    display: flex;
+    gap: 45px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.facts strong {
+    display: block;
+    color: var(--accent);
+    font-size: 23px;
+}
+
+/* PROJECTS */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-number {
+    color: var(--accent);
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.project-card h3 {
+    margin-top: 12px;
+    font-size: 20px;
+}
+
+.project-card p {
+    margin: 12px 0;
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.tag {
+    border: 1px solid #594476;
+    color: var(--accent);
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 18px;
+    text-align: center;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    transform: translateY(-3px);
+}
+
+/* CERTIFICATES */
+
+.cert-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.certificate-icon {
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+/* LEARNING AND INTERESTS */
+
+.learning-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+/* CONTACT */
+
+.contact-card {
+    text-align: center;
+    padding: 35px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.contact-card p {
+    color: var(--muted);
+    margin: 12px 0 20px;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ANIMATIONS */
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.card, .skill, .button {
+    transition: all 0.3s ease;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 700px) {
+
+    .menu-btn {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: var(--panel);
+        padding: 20px;
+        flex-direction: column;
+        gap: 18px;
+        border-bottom: 1px solid var(--line);
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero {
+        min-height: auto;
+        padding: 75px 0;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .grid,
+    .cert-grid,
+    .learning-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .facts {
+        gap: 25px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+<nav class="navbar">
+
+    <a href="#home" class="logo">Neha<span>.</span></a>
+
+    <button class="menu-btn" id="menuBtn"
+        aria-label="Toggle navigation"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#certifications">Certificates</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+
+</nav>
+</header>
+
+<main class="container">
+
+<!-- HOME -->
+
+<section class="hero" id="home">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">
+            COMPUTER SCIENCE & ENGINEERING
+        </div>
+
+        <h1>
+            Mungamuri<br>
+            <span>Neha Namitha</span>
+        </h1>
+
+        <h2>Aspiring Software Developer</h2>
+
+        <p>
+            I am a B.Tech Computer Science and Engineering student
+            at KL University with a CGPA of 8.84/10.
+            My interests include software development, Java,
+            web development and intelligent embedded systems.
+
+            I enjoy developing technology-driven solutions
+            to real-world problems and am currently exploring
+            React.js and Quantum Computing.
+        </p>
+
+        <a href="#projects" class="button">
+            Explore My Projects
+        </a>
+
+        <a href="#contact" class="button button-outline">
+            Contact Me
+        </a>
+
+        <div class="socials">
+
+            <a href="https://github.com/2500032213"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/mungamuri-neha-namitha-982a5437a/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT -->
+
+<section id="about">
+
+    <div class="eyebrow">GET TO KNOW ME</div>
+
+    <h2 class="section-title">
+        About <span>Me</span>
+    </h2>
+
+    <p class="section-text">
+        I'm Mungamuri Neha Namitha, a second-year B.Tech
+        Computer Science and Engineering student at KL University.
+
+        I am interested in software development, programming
+        and emerging technologies. I enjoy learning new
+        technologies, developing practical projects and
+        improving my problem-solving skills.
+
+        My current technical interests include Java,
+        web development, embedded systems and Quantum Computing.
+    </p>
+
+</section>
+
+<!-- EDUCATION -->
+
+<section id="education">
+
+    <div class="eyebrow">MY ACADEMIC JOURNEY</div>
+
+    <h2 class="section-title">
+        My <span>Education</span>
+    </h2>
+
+    <div class="card">
+
+        <h3>KL University (KLEF)</h3>
+
+        <p>
+            B.Tech – Computer Science and Engineering
+        </p>
+
+        <div class="facts">
+
+            <div>
+                <strong>8.84 / 10</strong>
+                CGPA
+            </div>
+
+            <div>
+                <strong>Second Year</strong>
+                Academic Status
+            </div>
+
+        </div>
+
+    </div>
+
+    <br>
+
+    <div class="grid">
+
+        <div class="card">
+            <h3>Sri Chaitanya Junior College</h3>
+            <p>Intermediate Education</p>
+        </div>
+
+        <div class="card">
+            <h3>RSR International School</h3>
+            <p>School Education</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- PROJECTS -->
+
+<section id="projects">
+
+    <div class="eyebrow">MY WORK</div>
+
+    <h2 class="section-title">
+        Selected <span>Projects</span>
+    </h2>
+
+    <div class="grid">
+
+        <article class="card project-card">
+
+            <span class="project-number">
+                01 / WEB DEVELOPMENT
+            </span>
+
+            <h3>FoodieExpress</h3>
+
+            <p>
+                A food ordering website designed around three
+                distinct modules: User, Admin and Restaurant Owner.
+                The project explores role-based interfaces for
+                food ordering and restaurant management.
+            </p>
+
+            <div class="tags">
+                <span class="tag">React</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">CSS</span>
+                <span class="tag">LocalStorage</span>
+            </div>
+
+        </article>
+
+        <article class="card project-card">
+
+            <span class="project-number">
+                02 / EMBEDDED SYSTEMS
+            </span>
+
+            <h3>Automatic Gate Control System using STM32</h3>
+
+            <p>
+                An automated gate system that uses an ultrasonic
+                sensor to detect approaching objects, a servo motor
+                to operate the gate and an LCD to display
+                system information.
+            </p>
+
+            <div class="tags">
+                <span class="tag">STM32</span>
+                <span class="tag">Ultrasonic Sensor</span>
+                <span class="tag">LCD</span>
+                <span class="tag">Servo Motor</span>
+            </div>
+
+        </article>
+
+        <article class="card project-card">
+
+            <span class="project-number">
+                03 / PREDICTIVE SYSTEMS
+            </span>
+
+            <h3>Groundwater Level Predictor</h3>
+
+            <p>
+                A project concept focused on groundwater level
+                prediction, with Telugu-language responses intended
+                to make information more accessible to local users.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Prediction</span>
+                <span class="tag">Python</span>
+                <span class="tag">Telugu</span>
+            </div>
+
+        </article>
+
+        <article class="card project-card">
+
+            <span class="project-number">
+                04 / EMBEDDED · CLOUD · AI
+            </span>
+
+            <h3>
+                Agri-Compute Architecture:
+                A Multi-Processor Embedded-Cloud-AI System
+            </h3>
+
+            <p>
+                An architecture integrating ESP32-based sensing,
+                cloud storage and an AI server for real-time
+                environmental monitoring. The design separates
+                sensing, storage and intelligent processing.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Cloud Storage</span>
+                <span class="tag">AI Server</span>
+            </div>
+
+        </article>
+
+        <article class="card project-card">
+
+            <span class="project-number">
+                05 / ROBOTICS
+            </span>
+
+            <h3>
+                Defense-Oriented Autonomous Object
+                Handling Robot (DO-AHR)
+            </h3>
+
+            <p>
+                An ESP32-based robotic system combining Bluetooth
+                control, ultrasonic obstacle detection and a robotic
+                arm for object handling. The project explores
+                wireless control, sensing and mechanical actuation.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">Bluetooth</span>
+                <span class="tag">Ultrasonic Sensor</span>
+                <span class="tag">Robotic Arm</span>
+            </div>
+
+        </article>
+
+    </div>
+
+</section>
+
+<!-- SKILLS -->
+
+<section id="skills">
+
+    <div class="eyebrow">WHAT I WORK WITH</div>
+
+    <h2 class="section-title">
+        Technical <span>Skills</span>
+    </h2>
+
+    <div class="skills-grid">
+
+        <div class="skill">Java</div>
+        <div class="skill">Python</div>
+        <div class="skill">C Programming</div>
+        <div class="skill">HTML</div>
+        <div class="skill">CSS</div>
+        <div class="skill">JavaScript</div>
+        <div class="skill">Git</div>
+        <div class="skill">GitHub</div>
+        <div class="skill">React.js (Learning)</div>
+
+    </div>
+
+</section>
+
+<!-- CERTIFICATES -->
+
+<section id="certifications">
+
+    <div class="eyebrow">MY ACHIEVEMENTS</div>
+
+    <h2 class="section-title">
+        Certifications & <span>Achievements</span>
+    </h2>
+
+    <div class="cert-grid">
+
+        <div class="card">
+            <div class="certificate-icon">🏆</div>
+            <h3>GitHub Copilot Certificate</h3>
+            <p>GitHub</p>
+        </div>
+
+        <div class="card">
+            <div class="certificate-icon">🐍</div>
+            <h3>Python Certification</h3>
+            <p>freeCodeCamp</p>
+        </div>
+
+        <div class="card">
+            <div class="certificate-icon">🌐</div>
+            <h3>Cisco Certificate</h3>
+            <p>Cisco Networking Academy</p>
+        </div>
+
+        <div class="card">
+            <div class="certificate-icon">💡</div>
+            <h3>Smart India Hackathon (SIH)</h3>
+            <p>Participation Certificate</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- LEARNING AND CAREER INTERESTS -->
+
+<section>
+
+    <div class="learning-grid">
+
+        <div>
+            <h2 class="section-title">
+                Currently <span>Learning</span>
+            </h2>
+
+            <div class="tags">
+                <span class="tag">Quantum Computing</span>
+                <span class="tag">React.js</span>
+            </div>
+        </div>
+
+        <div>
+            <h2 class="section-title">
+                Career <span>Interests</span>
+            </h2>
+
+            <p class="section-text">
+                Software Development · Java Development ·
+                Full Stack Development · Product-Based Companies
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+
+    <div class="eyebrow">LET'S CONNECT</div>
+
+    <h2 class="section-title">
+        Get In <span>Touch</span>
+    </h2>
+
+    <div class="contact-card">
+
+        <h3>Let's connect and collaborate!</h3>
+
+        <p>
+            I'm interested in connecting with developers,
+            learning new technologies and exploring
+            software development opportunities.
+        </p>
+
+        <div class="socials" style="justify-content:center;">
+
+            <a href="https://github.com/2500032213"
+               target="_blank"
+               rel="noopener noreferrer">
+                GitHub ↗
+            </a>
+
+            <a href="https://www.linkedin.com/in/mungamuri-neha-namitha-982a5437a/"
+               target="_blank"
+               rel="noopener noreferrer">
+                LinkedIn ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+</main>
+
+<!-- FOOTER -->
+
+<footer>
+    <p>
+        © 2026 Mungamuri Neha Namitha.
+        Designed with 💜
+    </p>
+</footer>
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
+
+menuBtn.addEventListener("click", function() {
+
+    const isOpen = navLinks.classList.toggle("active");
+
+    menuBtn.setAttribute("aria-expanded", isOpen);
+
+});
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", function() {
+
+        navLinks.classList.remove("active");
+        menuBtn.setAttribute("aria-expanded", "false");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
